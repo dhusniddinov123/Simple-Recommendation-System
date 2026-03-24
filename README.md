@@ -4,25 +4,33 @@ A Python-based recommendation engine that suggests movies based on genre similar
 
 ## 🧠 How it Works
 The system uses **Set Intersection** to calculate a "Similarity Score" between movies. 
-1. The user inputs a movie title.
-2. The script identifies the genres associated with that movie (e.g., `{Action, Sci-Fi}`).
-3. It compares those genres against every other movie in the dataset.
-4. The "Score" is the count of overlapping genres.
-5. The top 5 highest-scoring movies are returned as recommendations.
+
+**Example:**
+- **User likes:** *Inception* (`Sci-Fi`, `Action`, `Thriller`)
+- **System finds:** *John Wick* (`Action`, `Thriller`)
+- **Similarity Score:** 2 (Common genres: `Action` and `Thriller`)
+
+The script compares your chosen movie against every other movie in the dataset and returns the top 5 highest-scoring matches.
 
 ## 🛠️ Tech Stack
 - **Python 3.x**
-- **Pandas:** For data manipulation and vectorized calculations.
+- **Pandas:** Used for data manipulation and vectorized calculations.
 
 ## 📂 Data Format
-The system processes CSV files with the following structure:
-| title | genre |
-| :--- | :--- |
-| Toy Story | Adventure|Animation|Children|Comedy|Fantasy |
-| Jumanji | Adventure|Children|Fantasy |
+The system processes CSV files structured with an ID, Title, and Pipe-separated (`|`) Genres:
+
+| id | title | genre |
+| :--- | :--- | :--- |
+| 1 | Inception | Sci-Fi\|Action\|Thriller |
+| 2 | Interstellar | Sci-Fi\|Drama |
+| 4 | Avengers | Action\|Sci-Fi |
 
 ## 📥 How to Run
-1. Ensure `movies.csv` is in the `data/` folder.
+1. Ensure your `movies.csv` is inside a folder named `data/`.
 2. Run the script:
    ```bash
    python main.py
+
+---
+
+Part of my **ML Internship Journey** - Focusing on Recommendation Systems and Data Structures.
